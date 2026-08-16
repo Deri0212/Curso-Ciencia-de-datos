@@ -1,0 +1,73 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+#Creacion del dataframe
+
+#Datos de pedidos, con id del pedido y su monto correspondiente
+pedidos = {
+    'num_pedido': list( range(1,16)),
+    'monto': [45,52,38,60,48,55,42,50,58,47,5,53,310,44,49]
+}
+
+#Creacion del dataframe
+df_pedidos = pd.DataFrame(pedidos)
+
+#Visualizacion del dataframe
+df_pedidos
+
+#Obtencion de los cuatiles con los datos anteriores
+
+#Calculo de la posicion del cuartil
+cuartil_1 = np.percentile(df_pedidos['monto'], 25,method='inverted_cdf')
+cuartil_3 = np.percentile(df_pedidos['monto'], 75,method='inverted_cdf')
+
+#Calculo del rango intercuartil
+rango_intercuartil = cuartil_3 - cuartil_1
+
+#Calculo de los limites
+limite_inferior = cuartil_1 - 1.5 * rango_intercuartil
+limite_superior = cuartil_3 + 1.5 * rango_intercuartil
+
+#Impresion de los datos
+print(f'Los datos son los siguientes:')
+print(f'Cuartil 1: {cuartil_1}')
+print(f'Cuartil 3: {cuartil_3}')
+print(f'Rango intercuartil: {rango_intercuartil}')
+print(f'Limite inferior: {limite_inferior}')
+print(f'Limite superior: {limite_superior}')
+
+df_pedidos['outlier'] =  (df_pedidos['monto'] < limite_inferior) | (df_pedidos['monto'] > limite_superior)
+df_pedidos
+
+#Grafico de barras
+
+#Mapeo de colores para ilustrar los outliers
+colores = df_pedidos['outlier'].map({True: 'orangered', False: 'seagreen'})
+
+#Creacion de un grafico de barras
+gasto_pedido = df_pedidos.plot(
+    kind='bar',
+    x='num_pedido',
+    y='monto',
+    color=colores,
+    title='Grafica de caja',
+    grid=True,
+    figsize=(10, 5),
+)
+
+#Configuracion de apariencia del grafico
+plt.gca().set_facecolor('#f5f5f5')
+plt.gca().grid(c='#c8d3e6')
+
+#Titulo y nombre de ejes con sus configuraciones de texto
+plt.title("Grafica de barras", fontdict={'fontweight':'bold', 'fontsize': 16 })
+plt.xlabel("Numero de pedidos", fontdict={'fontweight':'bold', 'fontsize': 13 })
+plt.ylabel("Monto", fontdict={'fontweight':'bold', 'fontsize': 13 })
+plt.xticks(rotation=0)
+
+#Grafico de los limites obtenidos
+plt.plot(plt.xlim(), [limite_inferior, limite_inferior], color='cyan', linestyle='--')
+plt.plot(plt.xlim(), [limite_superior, limite_superior], color='cyan', linestyle='--')
+
+plt.show()
