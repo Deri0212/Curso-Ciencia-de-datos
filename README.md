@@ -15,5 +15,6 @@ Este se estará organizando por semana y por trabajo.
 1. Módulo 1: Fundamentos de Ciencias de datos ✔
 2. Módulo 2: Manejo y Preparación de datos ✔
 3. Módulo 3: Análisis Exploratorio de Datos (EDA) ✔
-3. Módulo 4: Visualización y Bussines Intelligence - En proceso
+4. Módulo 4: Visualización y Bussines Intelligence ✔
+5. Módulo 5: Introducción al Machine Learning Aplicado - En proceso
 
