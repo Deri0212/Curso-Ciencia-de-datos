@@ -1,5 +1,5 @@
 # Curso de Ciencia de Datos INCOEX Instituto Técnico
-Impartido por el profesor: Berman Alonso Moya Umaña \
+Impartido por los profesor: Berman Alonso Moya Umaña, Bayron Alexander Vargas Redondo y Katherine Lissette Herrera Contreras \
 Duración: 360 horas \
 Modalidad: Virtual
 
@@ -16,5 +16,7 @@ Este se estará organizando por semana y por trabajo.
 2. Módulo 2: Manejo y Preparación de datos ✔
 3. Módulo 3: Análisis Exploratorio de Datos (EDA) ✔
 4. Módulo 4: Visualización y Bussines Intelligence ✔
-5. Módulo 5: Introducción al Machine Learning Aplicado - En proceso
+5. Módulo 5: Introducción al Machine Learning Aplicado ✔
+6. Módulo 6: Proyeco Integrador de Análisis de Datos ✔
+7. Módulo 7: Habilidades Socioemocionales para el Análisis de Datos ✔
 
